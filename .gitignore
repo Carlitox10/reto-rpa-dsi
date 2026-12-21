@@ -1,0 +1,61 @@
+# Material privado. El archivo adjunto original va fuera del proyecto.
+anexos/
+privado/
+originales/
+ia/sesiones_sin_revisar/
+[Mm]arkdown pegado*.md
+[Aa]nexo*
+*.log
+*.log.*
+*.csv
+*.tsv
+*.jsonl
+*.eml
+*.mbox
+*.pdf
+*.xlsx
+*.zip
+*.7z
+*.tar
+*.gz
+*.txt
+!/INSTRUCCIONES.txt
+!/SALIDA.txt
+
+# Solo las copias Markdown revisadas de las sesiones llegan a Git.
+/ia/sesiones/*
+!/ia/sesiones/.gitkeep
+!/ia/sesiones/sesion-*.md
+
+# Entornos, cachés y salidas de pruebas de Python.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Configuración local y credenciales.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.local
+.claude/settings.local.json
+.codex/
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
