@@ -1,0 +1,140 @@
+RETO RPA DSI | GUÍA LOCAL
+==========================
+
+El ZIP contiene un repositorio Git en la rama main, sin conexión a GitHub.
+La preparación ya está hecha. Empieza por el diagnóstico. Los archivos main.py
+y tests/test_main.py solo contienen comentarios hasta la parte 4. No instales
+paquetes. No hay servicios, base de datos ni servidor que iniciar.
+
+1. ABRIR EL PROYECTO EN WINDOWS
+
+Extrae el ZIP completo en una carpeta nueva. Conserva la carpeta oculta .git,
+que guarda los commits. Entra en reto-rpa-dsi y abre PowerShell allí.
+Si usas VS Code, abre esa carpeta y selecciona Terminal > Nueva terminal.
+No vuelvas a ejecutar git init.
+
+Comprueba las herramientas y la ubicación con estos comandos, uno por línea.
+
+    git --version
+    py -3 --version
+    git rev-parse --show-toplevel
+    git status --short --branch
+    git log --oneline
+    git remote -v
+
+Debes ver la carpeta reto-rpa-dsi, la rama main y los commits de preparación.
+Es normal que el último comando no muestre nada. Si falta Git o Python 3,
+instálalo y vuelve a abrir la terminal. Si no tienes el lanzador py, verifica
+python --version y sustituye py -3 por python si devuelve Python 3.
+En Linux o macOS utiliza python3 en lugar de py -3.
+
+Comprueba la identidad para tus propios commits.
+
+    git config user.name
+    git config user.email
+
+Si necesitas definirla solo para este proyecto, reemplaza ambos ejemplos
+antes de ejecutar los comandos. Usa un correo que puedas hacer público.
+
+    git config --local user.name "Tu nombre"
+    git config --local user.email "tu-correo-de-commits@example.com"
+
+2. PREPARAR LAS ENTRADAS PRIVADAS
+
+Guarda el correo original fuera del proyecto. No lo copies en README.md,
+en conversaciones públicas ni en los archivos de pruebas. El ZIP incluye
+anexos/ y privado/ vacías. Si faltan al clonar el proyecto, créalas de nuevo.
+
+    mkdir anexos
+    mkdir privado
+
+Ejecuta cada línea solo si falta esa carpeta. Conserva para el uso local
+tres archivos de texto UTF-8. No incluyas el enunciado ni el correo completo.
+
+    anexos/A.log    Extracto del log y su indicación de registros omitidos.
+    anexos/B.csv    Encabezado que comienza por bot,cliente y filas del tablero.
+    anexos/C.txt    Las cinco secciones del anexo C, incluidos sus encabezados.
+
+Si copias de Markdown, verifica que el editor no agregue barras invertidas
+al final de las líneas. Conserva los campos, porcentajes y fechas originales.
+Utiliza ejemplos ficticios o copias anonimizadas al trabajar con IA.
+.gitignore no impide la lectura de archivos por un agente. Mantén los
+originales fuera de su alcance y úsalos solo en la ejecución local manual.
+
+Confirma que Git ignora las entradas y que no se han incluido en el índice.
+
+    git check-ignore -v anexos/A.log anexos/B.csv anexos/C.txt privado/borrador.md
+    git ls-files -- anexos/ privado/
+
+El primer comando debe mostrar cuatro coincidencias y el segundo ninguna.
+Si el segundo devuelve algún archivo, detente y revisa antes de continuar.
+
+3. TRABAJAR POR ETAPAS
+
+Completa DIAGNOSTICO.md, TRIAGE.md y CLIENTE.md en ese orden, validando
+cada etapa antes de pasar a la siguiente. Después implementa el analizador,
+sus pruebas y una única mejora. Mantén BITACORA.md al día desde el inicio.
+Guarda las sesiones originales en privado/. Copia solo registros revisados,
+sin anexos ni datos sensibles, como ia/sesiones/sesion-01-diagnostico.md.
+Indica dónde retiraste contenido por privacidad. No inventes evidencia.
+
+Ejemplo de control de versiones una vez que termines el diagnóstico.
+
+    git status --short
+    git diff
+    git add -- DIAGNOSTICO.md BITACORA.md
+    git diff --cached --check
+    git diff --cached
+    git commit -m "Documento la cronología para justificar la causa del incidente"
+
+Adapta el mensaje a lo que hiciste. Añade por nombre cada sesión revisada.
+Los commits del agente llevan el prefijo [agente]. No fuerces la inclusión
+de archivos ignorados ni reescribas el historial.
+
+4. EJECUTAR SOLO DESPUÉS DE IMPLEMENTAR LA PARTE 4
+
+Desde la raíz, ejecuta las pruebas con datos ficticios.
+
+    py -3 -X utf8 -m unittest discover -s tests -v
+
+Deben pasar al menos tres pruebas, incluida la de enmascaramiento.
+Un resultado de cero pruebas indica que la solución sigue pendiente.
+Prueba primero el programa con datos ficticios.
+
+    py -3 -X utf8 main.py
+
+Para producir la salida con los anexos del reto, trabaja en tu equipo sin
+dar acceso al agente. En PowerShell usa cmd para guardar el texto en UTF-8.
+
+    cmd.exe /d /c "py -3 -X utf8 main.py > privado\revision.txt"
+    $LASTEXITCODE
+
+En Linux o macOS, el comando equivalente y su comprobación son los siguientes.
+
+    python3 -X utf8 main.py > privado/revision.txt
+    echo $?
+
+Continúa solo si el código es 0. Abre privado/revision.txt localmente.
+Confirma que contiene los cinco resultados y que no revela datos de pacientes.
+Si falla, corrige el programa y repite la ejecución. Conserva la salida real.
+Después de revisar, copia el resultado con el comando de tu sistema.
+
+    Copy-Item -LiteralPath privado/revision.txt -Destination SALIDA.txt   # PowerShell
+    cp privado/revision.txt SALIDA.txt                                  # Linux o macOS
+
+5. ANTES DE LA ENTREGA
+
+Retira indicaciones y textos provisionales de las plantillas. Actualiza el
+estado del README sin superar 10 líneas. Revisa MEJORA.md y sus 20 líneas
+máximas. Comprueba los límites de los tres mensajes de CLIENTE.md.
+Confirma por nombre los archivos revisados y comprueba todo el historial.
+
+    git ls-files
+    git log --oneline --name-only
+    git status --short --branch
+    git rev-parse main
+
+Cuando el trabajo esté listo, crea el repositorio público y sube la rama
+main conservando los commits. Verifica que el hash publicado sea el mismo
+que muestra el último comando. Responde al correo con el enlace y ese hash
+antes del miércoles 23 de diciembre de 2026 a las 6:00 p. m. en Colombia.
