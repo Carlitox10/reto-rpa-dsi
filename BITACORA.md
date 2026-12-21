@@ -33,3 +33,9 @@ Repite este apartado por cada tarea y sustituye las indicaciones con hechos comp
 - Quedan pendientes la revisión del candidato, sus propias comprobaciones y el registro de la sesión depurada que apruebe. No se realizaron acciones en producción.
 
 El candidato confirmó que el comportamiento descrito para los cinco robots coincide con su lectura y propuso una tabla de resumen. Codex incorporó la tabla y simplificó la redacción. En Informes internos se precisó que solo se revisaron tres de los 18 mensajes.
+
+## Parte 2 — Priorización y decisiones del turno
+
+- El candidato validó el orden de atención y adoptó como criterio recuperar la operación sin causar otro problema. También confirmó que la falta de respuesta durante la guardia no autoriza intervenir la infraestructura.
+- Codex redactó `TRIAGE.md` a partir de esa decisión y del diagnóstico. Propuso los horarios, las condiciones para probar la recuperación y los motivos para detenerla. Los horarios son una propuesta de trabajo para la simulación.
+- El agente contrastó los cinco robots con el diagnóstico y comprobó la cobertura de las dos horas. Queda pendiente la revisión del candidato sobre el plan detallado. No se enviaron mensajes ni se ejecutaron acciones en producción.
