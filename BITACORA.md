@@ -39,3 +39,5 @@ El candidato confirmó que el comportamiento descrito para los cinco robots coin
 - El candidato validó el orden de atención y adoptó como criterio recuperar la operación sin causar otro problema. También confirmó que la falta de respuesta durante la guardia no autoriza intervenir la infraestructura.
 - Codex redactó `TRIAGE.md` a partir de esa decisión y del diagnóstico. Propuso los horarios, las condiciones para probar la recuperación y los motivos para detenerla. Los horarios son una propuesta de trabajo para la simulación.
 - El agente contrastó los cinco robots con el diagnóstico y comprobó la cobertura de las dos horas. Queda pendiente la revisión del candidato sobre el plan detallado. No se enviaron mensajes ni se ejecutaron acciones en producción.
+
+- A petición del candidato, Codex acortó el texto y conservó el orden de atención, los horarios y los límites de la guardia.
