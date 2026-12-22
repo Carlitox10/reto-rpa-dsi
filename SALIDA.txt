@@ -1,0 +1,32 @@
+1. Eventos visibles de A.log
+DEBUG: 2 | INFO: 20 | WARN: 4 | ERROR: 12 | FATAL: 1
+Líneas omitidas según el extracto (fuera del conteo): 187
+Primer ERROR: 2026-10-17 02:31:14 UTC | 2026-10-16 21:31:14 Colombia | [kernel] Out of memory: Killed process 20614 (python3) total-vm:15914208kB anon-rss:15502112kB
+
+2. Líneas de pacientes enmascaradas
+Línea 19 | 2026-10-17 02:09:31 UTC | DEBUG | [nombre, documento y diagnóstico ocultos]
+Línea 21 | 2026-10-17 02:09:44 UTC | DEBUG | [nombre, documento y diagnóstico ocultos]
+
+3. Aumento de duración > 50% (último día frente a los tres primeros programados)
+bot_autorizaciones | 2026-10-19 | promedio inicial: 22.00 min | último día: 44 min | +100.00%
+
+4. Días programados con éxito inferior al 100%
+bot_facturacion_electronica | 2026-10-15 | 92%
+bot_facturacion_electronica | 2026-10-16 | 92%
+bot_facturacion_electronica | 2026-10-17 | 92%
+bot_facturacion_electronica | 2026-10-18 | 92%
+bot_facturacion_electronica | 2026-10-19 | 92%
+bot_informes_internos | 2026-10-14 | 0%
+bot_informes_internos | 2026-10-16 | 0%
+bot_informes_internos | 2026-10-17 | 0%
+bot_informes_internos | 2026-10-18 | 0%
+bot_informes_internos | 2026-10-19 | 0%
+bot_radicacion_eps | 2026-10-17 | 0%
+bot_radicacion_eps | 2026-10-18 | 0%
+bot_radicacion_eps | 2026-10-19 | 0%
+
+5. Colas de RabbitMQ
+Trabajo pendiente sin consumidores:
+q.radicacion.eps | 1030 en espera | 0 consumidores
+Colas de errores (DLQ) con más de 100 mensajes:
+q.facturacion.electronica.dlq | 3200 mensajes
