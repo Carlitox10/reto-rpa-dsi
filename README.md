@@ -1,10 +1,9 @@
 # Analizador del turno RPA
-Python 3.7 o posterior, solo biblioteca estándar. Ejecuta los comandos desde la raíz del proyecto.
-Guarda las entradas locales en UTF-8 en `anexos/A.log`, `anexos/B.csv` y `anexos/C.txt`.
-El CSV debe incluir su encabezado y C debe conservar la tabla de colas de la parte 1.
-- Pruebas con datos ficticios: `python3 -X utf8 -m unittest discover -s tests -v`
-- Informe en consola: `python3 -X utf8 script.py`
-- Alertas locales del turno: `python3 -X utf8 script.py --vigilar` (Ctrl+C para salir). Consulta [MEJORA.md](MEJORA.md).
-- En Windows sustituye `python3` por `py -3`.
-El informe distingue las omisiones del log, compara duraciones con los tres primeros días programados y separa las DLQ.
-Para entregar `SALIDA.txt`, guarda y revisa el informe en privado según [INSTRUCCIONES.txt](INSTRUCCIONES.txt). No publiques los anexos.
+[Diagnóstico](DIAGNOSTICO.md) · [Prioridades](TRIAGE.md) · [Mensajes](CLIENTE.md) · [Informe](SALIDA.txt) · [Bitácora](BITACORA.md)
+
+Usa Python 3.7 o posterior desde la raíz del proyecto. Solo necesitas la biblioteca estándar. En Windows cambia `python3` por `py -3`.
+- Para probar el proyecto sin anexos, ejecuta `python3 -X utf8 -m unittest discover -s tests -v`.
+- Para generar el informe, guarda los archivos en UTF-8 en `anexos/A.log`, `anexos/B.csv` y `anexos/C.txt`. Ejecuta `python3 -X utf8 script.py`.
+- Para recibir [alertas en la terminal](MEJORA.md), ejecuta `python3 -X utf8 script.py --vigilar`. Sal con Ctrl+C.
+
+Los anexos son privados. Consulta la [guía local](INSTRUCCIONES.txt) para preparar los archivos y comparar tu resultado con el informe.
