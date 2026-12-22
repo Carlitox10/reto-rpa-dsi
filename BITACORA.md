@@ -41,3 +41,10 @@ El candidato confirmó que el comportamiento descrito para los cinco robots coin
 - El agente contrastó los cinco robots con el diagnóstico y comprobó la cobertura de las dos horas. Queda pendiente la revisión del candidato sobre el plan detallado. No se enviaron mensajes ni se ejecutaron acciones en producción.
 
 - A petición del candidato, Codex acortó el texto y conservó el orden de atención, los horarios y los límites de la guardia.
+
+## Parte 3 — Comunicaciones del turno
+
+- Codex preparó tres borradores para la simulación a partir del diagnóstico, el plan del turno y el enunciado de la parte 3. No envió mensajes ni realizó consultas externas.
+- El agente propuso pedir una respuesta a las 08:15, actualizar a la coordinadora a las 09:30 y a las 12:00, y revisar los comprobantes antes de radicar a mano. El descuento queda sujeto a revisión comercial.
+- Queda pendiente que el candidato revise los horarios y decida si mantiene la propuesta de las 11:00.
+- Codex verificó los límites de los tres mensajes (5, 5 y 6 líneas), las tres líneas de justificación y que la confirmación de la ampliación aparezca solo en la actualización de las 11:00 y su justificación.
