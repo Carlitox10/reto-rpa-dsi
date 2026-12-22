@@ -43,7 +43,7 @@ Dos problemas ya venían de días anteriores y conviene investigarlos por separa
 - **Facturación electrónica (Critical).** Desde el 15 de octubre falla una de las doce ejecuciones diarias. La cola de trabajo tenía 14 mensajes listos y dos consumidores. Los 3.200 rechazos por `BUSINESS_RULE_INVALID_NIT` estaban en la cola de errores (DLQ). Una sola ejecución puede procesar muchas facturas, de ahí la diferencia entre el número de fallos y el de mensajes rechazados (B, filas 9–15 y C, partes 1 y 2).
 - **Informes internos (Standard).** El primer fallo fue el 14. En tres de los 18 mensajes de la cola de errores se indica que falta la plantilla `resumen_v2`. Queda por revisar si los otros 15 tienen la misma causa (B, filas 16–22 y C, parte 3).
 
-**Privacidad.** El registro de depuración incluye datos de pacientes (A, líneas 19 y 21). Corresponde avisar a Seguridad, revisar quién tiene acceso y pedir que se oculten esos datos. Para reportarlo basta con indicar dónde aparecen, sin copiarlos en el ticket.
+**Privacidad.** El robot escribió datos de pacientes en el registro de depuración antes de la caída (A, líneas 19 y 21). Es un incidente aparte. Ocultarlos en el informe protege la copia que compartimos, pero siguen en el registro original. En el [plan del turno](TRIAGE.md) explico cómo lo reportaría a Seguridad.
 
 ## 4. ¿Qué se puede pasar por alto en el tablero?
 
@@ -59,7 +59,7 @@ La demora empezó el mismo día en que el tablero registró el primer fallo de R
 |---|---|---|
 | ¿La base de datos provocó la caída? | Se comparó la hora en que el sistema cerró Python con la del primer error de conexión (A). | El sistema atribuyó el cierre a la falta de memoria. Los errores posteriores no bastan para afirmar que se cayó toda la base de datos. |
 | ¿Quedaron en cola las mismas facturas del lote? | Se comparó el saldo de A con la cola de C. Quedaron 1.842 − 812 = 1.030 facturas, el 55,92 % del lote. | Las cantidades coinciden. Antes de reprocesar, hay que cotejar cada mensaje con las confirmaciones del portal para evitar duplicados. |
-| ¿Autorizaciones tarda el doble? | Del 13 al 16 hubo seis ejecuciones diarias. El promedio fue (22 + 21 + 23 + 22) / 4 = 22 minutos. El 19 llegó a 44 (B). | La duración se duplicó. Para saber si la cola sigue creciendo hay que comparar varios cortes. |
+| ¿Autorizaciones tarda el doble? | Los tres primeros días promediaron (22 + 21 + 23) / 3 = 22 minutos. El 19 llegó a 44 (B). El [informe](SALIDA.txt) muestra un aumento del 100 %. | La duración se duplicó. Para saber si la cola sigue creciendo hay que comparar varios cortes. |
 
 ### Qué falta confirmar y con quién
 

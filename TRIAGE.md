@@ -6,22 +6,25 @@
 
 Para asignar la prioridad, tomo en cuenta el nivel contratado, el impacto en el cliente y el tiempo disponible. Este es el orden que propongo según el [diagnóstico](DIAGNOSTICO.md).
 
-| Orden | Robot | Nivel contratado | Prioridad | Motivo |
+| Orden | Hallazgo | Nivel contratado | Prioridad | Motivo |
 |---|---|---|---|---|
 | 1 | Radicación EPS | Elite | P1 | El robot está detenido. Hay 1.030 mensajes en espera y faltan dos días para el cierre. |
+| En paralelo con el P1 | Datos de pacientes en el registro de Radicación | Elite | P2 provisional | Hay datos sensibles en dos líneas del registro. Falta saber quién tuvo acceso y si el robot sigue guardándolos. |
 | 2 | Facturación electrónica | Critical | P2 | Un cliente ya acumula 3.200 rechazos por NIT inválido. |
 | 3 | Autorizaciones | Elite | P2 | Sigue funcionando, pero pasó de 22 a 44 minutos por ejecución. Hay 268 mensajes en espera. |
 | 4 | Informes internos | Standard | P3 | Falló cinco de siete días. Confirmaría si alguna entrega urgente depende del informe. |
 | — | Kardex medicamentos | Standard | Sin incidente | Cumplió las cinco ejecuciones previstas. Solo opera de lunes a viernes. |
 
-Entre los dos P2, atendería primero los rechazos de Facturación. Si Autorizaciones deja de procesar o la demora pone en riesgo una entrega, revisaría el orden de inmediato.
+**Avisaría a Seguridad desde el primer momento.** Le indicaría dónde están los registros y pediría que revise los accesos y limite su lectura. Propongo P2 porque el registro de datos está confirmado y aún se desconoce el alcance. Si hay acceso no autorizado o la exposición continúa, pediría elevarlo a P1 de inmediato.
+
+Entre Facturación y Autorizaciones, atendería primero los 3.200 rechazos. Si Autorizaciones deja de procesar o la demora pone en riesgo una entrega, revisaría el orden.
 
 ## Primeras dos horas en Colombia
 
 | Hora | Qué haría |
 |---|---|
-| 07:30–07:40 | Confirmaría si la cola sigue sin consumidores, abriría el P1 y alertaría a la Dirección de Operaciones de Producto. |
-| 07:40–07:50 | Revisaría la memoria y la conexión a la base de datos. Abriría un ticket al RPA Developer para investigar la caída y los cinco intentos fallidos de recuperación. |
+| 07:30–07:40 | Confirmaría el estado de la cola y abriría el P1 con la Dirección de Operaciones de Producto. En un reporte separado a Seguridad indicaría la ejecución 8841 y las líneas 19 y 21 del anexo A, sin adjuntar el registro. |
+| 07:40–07:50 | Revisaría la memoria y la conexión a la base de datos. Abriría un ticket al RPA Developer por la caída y los cinco reinicios fallidos. También le pediría corregir el registro de datos sensibles. |
 | 07:50–08:00 | A las 07:50 pediría a la Dirección que asigne un responsable. A las 08:00 explicaría el impacto a la coordinadora, confirmaría la hora del cierre y acordaría cuándo volver a informarle. |
 | 08:00–08:30 | Con Facturación, compararía las 812 radicaciones reportadas por el robot con los acuses del portal. Dejaría aparte cualquier factura dudosa. |
 | 08:30–09:00 | Con autorización de la Dirección, memoria estable y conexión disponible, probaría un lote pequeño de facturas pendientes verificadas. |
@@ -29,12 +32,13 @@ Entre los dos P2, atendería primero los rechazos de Facturación. Si Autorizaci
 
 Solo continuaría si cada factura recibe un único acuse y la memoria sigue estable. Si la prueba falla o el robot sigue detenido, pediría a la Dirección activar la contingencia de inmediato.
 
-En paralelo, pediría a Facturación validar el NIT, a infraestructura vigilar la cola de Autorizaciones y al equipo de informes revisar la plantilla. Avisaría a Seguridad dónde aparecen datos de pacientes en el registro, sin copiarlos al ticket.
+En paralelo, pediría a Facturación validar el NIT, a Infraestructura vigilar la cola de Autorizaciones y al equipo de informes revisar la plantilla.
 
 ## Qué evitaría
 
 - Reenviar las 1.842 facturas del lote. Podría duplicar las que el portal ya recibió.
 - Borrar mensajes o reintentar los 3.200 rechazos sin corregir el NIT. Podría perder pendientes o repetir el error.
+- Copiar datos de pacientes en un ticket o borrar el registro original. Lo primero amplía la exposición y lo segundo elimina evidencia que Seguridad necesita.
 - Reiniciar servicios por mi cuenta o modificar código en producción. Coordinaría los reinicios con la Dirección y los cambios de código con el RPA Developer mediante ticket.
 
 ## Guardia de las 03:00

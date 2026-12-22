@@ -22,8 +22,8 @@ Todavía no sé cuándo podremos volver a radicar. Te escribo a las 09:30 para c
 Ya me confirmaron que hoy van a ampliar la memoria del servidor. Aún no sé a qué hora harán el cambio ni cuándo podremos volver a radicar.<br>
 Gracias por ofrecer la ayuda de tu equipo. ¿Podrían las dos personas que mencionaste revisar en el portal qué cuentas urgentes siguen sin comprobante?<br>
 Por favor, esperen mi confirmación antes de radicar a mano. Cuando vuelvan los envíos automáticos, la EPS podría recibir la misma factura dos veces.<br>
-Yo reviso con Operaciones si podemos separar esas cuentas del envío automático. Apenas me confirmen cuáles quedaron por fuera, te aviso para que puedan radicarlas a mano.<br>
-Hoy mismo consulto con el equipo comercial si el contrato contempla un descuento en la factura del servicio.<br>
+Voy a revisar esa lista con Operaciones. Te avisaré cuáles pueden radicar a mano en cuanto confirmemos que la EPS aún no las recibió y que ya las retiramos del envío automático.<br>
+Todavía no puedo confirmarte si aplica el descuento en la factura del servicio. Hoy mismo le pido al equipo comercial que revise el contrato.<br>
 Te escribo de nuevo a las 12:00, aunque todavía quede algo por confirmar.
 
 ---
