@@ -90,6 +90,14 @@ bot_lento,2026-02-10,1,100%,16
         self.guardar("C.txt", colas)
         self.assertEqual(self.monitor.revisar(), ["C.txt | Lectura restablecida."])
 
+    def test_avisa_de_campos_clinicos_alternativos_sin_copiar_valores(self):
+        self.guardar("A.log", LOG + "2026-02-10 01:00:01 UTC DEBUG cie10=MARCA_PRIVADA\n")
+        avisos = self.monitor.revisar()
+        self.assertEqual(len(avisos), 1)
+        self.assertIn("Privacidad", avisos[0])
+        self.assertNotIn("MARCA_PRIVADA", avisos[0])
+        self.assertEqual(self.monitor.revisar(), [])
+
     def test_aviso_sonoro_en_terminal_y_salida_con_ctrl_c(self):
         self.guardar("A.log", LOG + "2026-02-10 01:05:00 UTC WARN demora\n")
         consola = io.StringIO()

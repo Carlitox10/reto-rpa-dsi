@@ -73,6 +73,37 @@ class LogTest(unittest.TestCase):
             for marca in ("DOC_SECRETO", "VALOR", "RESERVADO", "PRUEBA", "PRIVADA"):
                 self.assertNotIn(marca, salida)
 
+    def test_reconoce_campos_alternativos_en_eventos_de_distintos_niveles(self):
+        eventos = [
+            "2026-01-01 02:00:00 UTC DEBUG name=MARCA_UNO",
+            "2026-01-01 02:00:01 UTC INFO  CIE-10=MARCA_DOS",
+            '2026-01-01 02:00:02 UTC WARN  {"patient_id":"MARCA_TRES"}',
+            "2026-01-01 02:00:03 UTC ERROR diagnosis=MARCA_CUATRO",
+        ]
+        resumen, pacientes = analizar_log(eventos)
+        self.assertEqual(len(pacientes), len(eventos))
+        self.assertNotIn("MARCA_", "\n".join(resumen + pacientes))
+
+    def test_error_desconocido_conserva_hora_y_linea_sin_copiar_texto_libre(self):
+        for mensaje in ("campo_nuevo=RESERVADO", "[kernel] Out of memory RESERVADO"):
+            with self.subTest(mensaje=mensaje):
+                resumen, _ = analizar_log([
+                    "2026-01-01 01:00:00 UTC INFO Inicio",
+                    "2026-01-01 01:00:01 UTC ERROR " + mensaje,
+                ])
+                self.assertIn("Línea 2", resumen[2])
+                self.assertIn("2025-12-31 20:00:01 Colombia", resumen[2])
+                self.assertNotIn("RESERVADO", resumen[2])
+
+    def test_solo_reproduce_el_error_de_memoria_con_formato_tecnico_completo(self):
+        inicio = "2026-01-01 01:00:01 UTC ERROR "
+        detalle = "[kernel] Out of memory: Killed process 42 (python3) total-vm:80kB anon-rss:72kB"
+        resumen, _ = analizar_log([inicio + detalle])
+        self.assertTrue(resumen[2].endswith(detalle))
+        resumen, _ = analizar_log([inicio + detalle + " campo_nuevo=RESERVADO"])
+        self.assertIn("Out of memory", resumen[2])
+        self.assertNotIn("RESERVADO", resumen[2])
+
 
 class TableroTest(unittest.TestCase):
     def test_compara_tres_primeros_por_fecha_y_excluye_el_50_exacto(self):
@@ -146,6 +177,19 @@ class ProgramaTest(unittest.TestCase):
             self.assertIn(dato, resultado.stdout)
         for marca in ("MARCA_A", "MARCA_B", "DOC_TEST", "DX_TEST"):
             self.assertNotIn(marca, resultado.stdout)
+
+    def test_ningun_campo_alternativo_del_primer_error_sale_en_consola(self):
+        (self.entradas / "A.log").write_text(
+            "2026-01-10 01:00:00 UTC ERROR id=TEST_DOC name=TEST_NOM cie10=TEST_DIAG\n",
+            encoding="utf-8",
+        )
+        resultado = self.ejecutar()
+        self.assertEqual(resultado.returncode, 0)
+        self.assertIn("Línea 1", resultado.stdout)
+        self.assertIn("2026-01-09 20:00:00 Colombia", resultado.stdout)
+        self.assertIn("ocultos", resultado.stdout)
+        for marca in ("TEST_DOC", "TEST_NOM", "TEST_DIAG"):
+            self.assertNotIn(marca, resultado.stdout + resultado.stderr)
 
     def test_entradas_invalidas_sin_volcar_datos_ni_reporte_parcial(self):
         casos = [

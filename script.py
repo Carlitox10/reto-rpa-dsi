@@ -23,9 +23,30 @@ EVENTO = re.compile(
 )
 OMISION = re.compile(r"(\d+)\s+l[ií]neas\s+(?:id[eé]nticas|omitidas)", re.I)
 PACIENTE = re.compile(
-    r"paciente|nombre|documento|diagn[oó]stico|c[eé]dula|\b(?:doc|dx|cc)\b", re.I
+    r"paciente|patient|nombre|apellido|documento|diagn[oó]stico|diagnosis|c[eé]dula|"
+    r"\b(?:doc|dx|cc|dni|(?:first|last|full|sur)?[ _-]?name|(?:cie|icd)[ _-]?10)\b",
+    re.I,
+)
+ERROR_MEMORIA = re.compile(
+    r"\[kernel\] Out of memory"
+    r"(?:: Killed process [0-9]+ \(python3?\) total-vm:[0-9]+kB anon-rss:[0-9]+kB)?"
 )
 IDENTIFICADOR = re.compile(r"[a-zA-Z][\w.-]*")
+DATOS_OCULTOS = "[nombre, documento y diagnóstico ocultos]"
+
+
+def detalle_error(mensaje, numero):
+    """Solo se reproduce un formato técnico cerrado, sin texto libre."""
+    if ERROR_MEMORIA.fullmatch(mensaje):
+        return mensaje
+    texto = mensaje.lower()
+    if "out of memory" in texto:
+        causa = "Out of memory"
+    elif "timeout" in texto or "tiempo de espera" in texto:
+        causa = "Tiempo de espera agotado"
+    else:
+        causa = "Detalle oculto por privacidad"
+    return f"Línea {numero} | {causa}"
 
 
 def analizar_log(lineas):
@@ -43,17 +64,17 @@ def analizar_log(lineas):
 
         fecha, nivel, mensaje = evento.groups()
         conteo[nivel] += 1
-        if PACIENTE.search(mensaje):
-            # Ocultar el mensaje entero protege también valores con espacios y comas.
-            mensaje = "[nombre, documento y diagnóstico ocultos]"
-            pacientes.append(f"Línea {numero} | {fecha} UTC | {nivel} | {mensaje}")
+        sensible = PACIENTE.search(mensaje)
+        if sensible:
+            pacientes.append(f"Línea {numero} | {fecha} UTC | {nivel} | {DATOS_OCULTOS}")
 
         if nivel == "ERROR" and primero is None:
             utc = datetime.fromisoformat(fecha).replace(tzinfo=timezone.utc)
             local = utc.astimezone(COLOMBIA)
+            detalle = DATOS_OCULTOS if sensible else detalle_error(mensaje, numero)
             primero = (
                 f"Primer ERROR: {fecha} UTC | {local:%Y-%m-%d %H:%M:%S} Colombia "
-                f"| {mensaje}"
+                f"| {detalle}"
             )
 
     if not conteo:
