@@ -48,3 +48,4 @@ El candidato confirmó que el comportamiento descrito para los cinco robots coin
 - El agente propuso pedir una respuesta a las 08:15, actualizar a la coordinadora a las 09:30 y a las 12:00, y revisar los comprobantes antes de radicar a mano. El descuento queda sujeto a revisión comercial.
 - Queda pendiente que el candidato revise los horarios y decida si mantiene la propuesta de las 11:00.
 - Codex verificó los límites de los tres mensajes (5, 5 y 6 líneas), las tres líneas de justificación y que la confirmación de la ampliación aparezca solo en la actualización de las 11:00 y su justificación.
+- El candidato pidió leer los mensajes tal como los recibiría el cliente. Codex ajustó el tono, separó la justificación interna y volvió a comprobar los límites de líneas.
