@@ -52,8 +52,9 @@ El candidato confirmó que el comportamiento descrito para los cinco robots coin
 
 ## Parte 4 — Analizador en Python · 22 de diciembre de 2026
 
-- Codex implementó en local los cinco apartados de la consigna en `main.py`, con Python y su biblioteca estándar. Conservó la estructura del proyecto enlazado. La vista previa de la conversación no incluía el detalle del punto 4, así que se usó el enunciado compartido.
+- Codex implementó en local los cinco apartados de la consigna en `script.py`, con Python y su biblioteca estándar. Conservó la estructura del proyecto enlazado. La vista previa de la conversación no incluía el detalle del punto 4, así que se usó el enunciado compartido.
 - El programa ordena las fechas por robot y compara el último día con los tres primeros programados. El diagnóstico usaba cuatro días como referencia. Para las colas de trabajo cuenta mensajes listos y para las DLQ suma listos y sin confirmar.
 - En pruebas con entradas ficticias, una fila incompleta provocó una excepción y una tabla vacía parecía no tener alertas. El agente añadió validaciones para detener el informe e identificar el archivo sin mostrar sus datos.
 - Pasaron las 12 pruebas de `unittest` en Python 3.12.14. Incluyen el enmascaramiento de los tres campos, incluso en el primer error. En otra ejecución aislada con cinco robots y siete días ficticios, el programa detectó el aumento del 55 % y excluyó el del 50 % exacto.
 - Queda pendiente que el candidato ejecute el programa con los originales en su equipo, compruebe el resultado y guarde la salida revisada en `SALIDA.txt`. El agente no utilizó los anexos privados en esta etapa.
+- A petición del candidato, Codex renombró el analizador a `script.py` y las pruebas a `tests/test_turno.py`. Las 12 pruebas pasaron con los nuevos nombres.

@@ -7,7 +7,7 @@ import unittest
 from io import StringIO
 from pathlib import Path
 
-from main import analizar_colas, analizar_log, analizar_tablero
+from script import analizar_colas, analizar_log, analizar_tablero
 
 
 LOG = """# Informe de prueba
@@ -129,7 +129,7 @@ class ProgramaTest(unittest.TestCase):
             (self.entradas / nombre).write_text(datos, encoding="utf-8-sig")
 
     def ejecutar(self):
-        programa = Path(__file__).resolve().parents[1] / "main.py"
+        programa = Path(__file__).resolve().parents[1] / "script.py"
         return subprocess.run(
             [sys.executable, "-X", "utf8", str(programa)],
             cwd=self.raiz, capture_output=True, encoding="utf-8",
