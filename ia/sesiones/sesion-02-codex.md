@@ -2,7 +2,7 @@
 
 Usé **Codex** como agente para editar archivos, ejecutar pruebas y revisar los cambios en Git. La sesión en la que documentamos el trabajo usa **GPT-6**. El historial anterior no identifica el modelo de cada intervención.
 
-Agrupé los intercambios de un mismo hilo por tema. Copié fragmentos de mis mensajes y resumí el trabajo de Codex a partir de los archivos y los commits del 21 y 22 de diciembre de 2026. Omití los adjuntos, los datos de pacientes, los enlaces privados y los datos de las cuentas de Git.
+Agrupé los intercambios de un mismo hilo por tema. Copié fragmentos de mis mensajes y resumí el trabajo de Codex a partir de los archivos y los commits del 21 y 22 de diciembre de 2026. Omití los adjuntos, los datos de pacientes, los enlaces privados y los datos de las cuentas de Git. Al final incluí [extractos de la revisión](#copia-de-la-revisión) con las respuestas del agente.
 
 ## Anexos
 
@@ -26,7 +26,7 @@ El [diagnóstico](../../DIAGNOSTICO.md) pasó del primer borrador (`556a583`) a 
 
 > Mi prioridad es recuperar la operación del cliente sin generar un problema adicional. Mientras gestiono el escalamiento, puedo investigar, recopilar evidencia, validar los pendientes y mantener informado al cliente. Que nadie responda durante una emergencia no significa que tenga autorización para intervenir la infraestructura por mi cuenta.
 
-Validé que Radicación fuera primero por la caída y la cercanía del cierre. Entre los dos casos P2, Facturación ya tenía 3.200 rechazos y Autorizaciones todavía completaba su trabajo, aunque tardaba el doble. Por eso atendería primero los rechazos.
+Validé que Radicación fuera primero por la caída y la cercanía del cierre. Facturación ya tenía 3.200 rechazos y Autorizaciones todavía completaba su trabajo, aunque tardaba el doble. Por eso atendería primero los rechazos.
 
 Codex propuso cómo repartir las dos primeras horas. Le pedí acortar el texto para consultarlo durante la guardia. El [plan del turno](../../TRIAGE.md) conserva el orden de atención y explica cuándo detener una prueba de recuperación (`c7dc933` y `f1e98c9`).
 
@@ -34,7 +34,16 @@ Codex propuso cómo repartir las dos primeras horas. Le pedí acortar el texto p
 
 > si es posible cambiar los anteriores commits para que aparezcan con mi nombre hazlo
 
-Al revisar los commits, vi que aparecían a nombre de otra persona. Pedí corregir la identidad de Git para el proyecto. El prefijo `[agente]` permite distinguir los cambios que hizo Codex con mi cuenta.
+Al revisar los commits, vi que aparecían a nombre de otra persona. Pedí corregir la identidad de Git. Codex cambió la autoría de cuatro commits ya publicados. Eso reescribió parte del historial, en contra de la instrucción del reto. Debimos ajustar la identidad solo para los siguientes commits.
+
+En la revisión final, Codex comparó los archivos y los mensajes de las cuatro versiones con sus originales locales. Coincidían en cada caso. Estos son los identificadores actuales.
+
+| Trabajo | Commit actual |
+|---|---|
+| Diagnóstico | `556a583` |
+| Resumen de los cinco robots | `dd53189` |
+| Prioridades del turno | `c7dc933` |
+| Ajuste del plan de guardia | `f1e98c9` |
 
 ## Mensajes
 
@@ -87,5 +96,55 @@ Pedí comprobar los requisitos y estándares antes de actuar en producción. Cod
 > documenta las sesiones de ia de manera natural y facil de explicar, comenta los modelos que se utilizaron
 
 La vista previa del chat inicial no indicaba el modelo. Cuando Codex me preguntó, confirmé que había usado Astra 6.3 con esfuerzo alto. Codex preparó los dos registros y volvió a ejecutar las 17 pruebas con datos ficticios. Todas pasaron.
+
+## Copia de la revisión
+
+Selección de mensajes del mismo hilo. Cada cita conserva el texto disponible de ese turno. Las notas sobre cambios posteriores van fuera de las citas.
+
+**Yo**
+
+> la parte de comunicacion con en cliente se ve muy robotizada, hazla masgeniuna y directa
+
+**Codex**
+
+> A las 08:00, la coordinadora necesita saber qué pasó con las facturas y cómo priorizar las más urgentes. A las 11:00, abriré con la novedad confirmada y le diré cómo pueden ayudar las dos personas que ofreció sin arriesgarse a duplicar envíos. La justificación quedará aparte.
+
+**Yo**
+
+> haz la bitacora mas natural y directa
+
+**Codex**
+
+> Voy a acortar la bitácora y escribirla en primera persona, con ejemplos de lo que decidiste, lo que corregiste y lo que comprobó la IA.
+
+**Yo**
+
+> necesito que en las instrucciones de el agente.md le des el contexto de el desarrollo tambien dale la instruccion de los commit que haga el agente tengan el pre fijo de [agente] y que exliquen que cambio y por que
+
+**Codex**
+
+> Voy a revisar `AGENTS.md` y el estado del proyecto para añadir el contexto del reto y dejar una regla de commits con el prefijo `[agente]` y un ejemplo que explique qué cambió y por qué.
+
+**Yo**
+
+> analiza el reto y dime si cumplimos
+
+**Codex**
+
+> Confirmé que el repositorio es público y que `main` apunta a `8f3c8bf`. Encontré dos puntos que afectan la evaluación. Las sesiones de IA contienen fragmentos y la corrección de autoría cambió cuatro commits ya publicados. Comprobé que sus archivos y mensajes se conservaron.
+
+**Codex, extracto del resultado**
+
+> Además, durante esta revisión encontré que el enmascaramiento puede fallar si cambian los nombres de los campos del registro. Conviene reforzarlo.
+
+**Yo**
+
+> corrija esos puntos de manera natural, yo me encargare de revisar. pule completamente la entrega final en base al contexto de esta sesion
+
+**Codex**
+
+> Reproduje la fuga con campos alternativos y la corregí. El analizador ahora evita copiar el texto libre del primer error y conserva la hora y una referencia para investigarlo. Pasaron las 22 pruebas, incluidas cinco nuevas de privacidad.
+
+La corrección está en `2e776d5`. El plan de aviso a Seguridad y la revisión de las cuentas antes de radicar a mano están en `5666440`. La [guía de ejecución](../../INSTRUCCIONES.txt) se actualizó en `18f2569`.
 
 [Volver a la bitácora](../../BITACORA.md)
