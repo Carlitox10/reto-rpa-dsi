@@ -42,7 +42,7 @@ Al revisar los commits, vi que aparecían a nombre de otra persona. Pedí correg
 
 El borrador me sonaba a una explicación para mí. Pedí que el mensaje se pudiera enviar tal cual a la coordinadora y que la explicación de la decisión quedara aparte.
 
-Así empieza la [respuesta corregida de las 11:00](../../CLIENTE.md).
+Así empezaba la [respuesta de las 11:00](../../CLIENTE.md) en el commit `2ce003d`, antes del último ajuste de tono.
 
 > Gracias por ofrecer el apoyo de tu equipo. **Les pido que por ahora no radiquen a mano.** Cuando vuelva a funcionar el servicio, podríamos enviar las mismas cuentas dos veces.
 

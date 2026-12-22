@@ -28,6 +28,8 @@ Al leer el primer borrador sentí que la IA me estaba explicando el problema a m
 
 Aprobé la [versión corregida](CLIENTE.md) porque le daba al equipo algo útil que hacer mientras esperaba. Podían revisar los comprobantes y marcar las cuentas urgentes sin arriesgarse a duplicar envíos. A las 11:00 seguíamos sin saber cuándo volvería el servicio, así que ofrecí darles noticias a las 12:00.
 
+Al releer los mensajes, todavía me sonaban demasiado formales. Le pedí a Codex un tono más directo. En la respuesta de las 11:00 pusimos primero la noticia que esperaba la coordinadora y después explicamos cómo podían ayudar las dos personas de su equipo.
+
 Codex revisó la extensión de los tres mensajes y qué información estaba confirmada a cada hora. Los mensajes eran parte de la simulación y no se enviaron.
 
 ### Qué pasó al probar el analizador
