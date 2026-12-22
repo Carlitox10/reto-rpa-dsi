@@ -58,3 +58,10 @@ El candidato confirmó que el comportamiento descrito para los cinco robots coin
 - Pasaron las 12 pruebas de `unittest` en Python 3.12.14. Incluyen el enmascaramiento de los tres campos, incluso en el primer error. En otra ejecución aislada con cinco robots y siete días ficticios, el programa detectó el aumento del 55 % y excluyó el del 50 % exacto.
 - A petición del candidato, Codex renombró el analizador a `script.py` y las pruebas a `tests/test_turno.py`. Las 12 pruebas pasaron con los nuevos nombres.
 - A solicitud del candidato, Codex ejecutó `script.py` con los tres anexos locales del entorno de trabajo. El programa terminó con código 0. El agente validó los cinco apartados y las dos líneas enmascaradas y guardó la salida íntegra en `SALIDA.txt`. Tras recibir el resumen de la verificación, el candidato autorizó publicar el informe y la bitácora.
+
+## Parte 5 — Avisos locales del turno · 22 de diciembre de 2026
+
+- El candidato propuso recibir alertas sin modificar los robots ni la infraestructura y mencionó Sentry como ejemplo.
+- Codex implementó el modo local `--vigilar`. Propuso revisar cada 30 segundos, agrupar los avisos y usar la terminal para mantener los datos dentro del equipo. No configuró servicios externos.
+- El agente verificó las 12 pruebas anteriores y cinco de monitorización. En una ejecución de dos ciclos con entradas ficticias, el segundo aviso identificó la cola que acababa de perder sus consumidores sin repetir las alertas anteriores. Comprobó que Ctrl+C detiene el proceso y que el informe normal con esas entradas coincide byte por byte con el de la parte 4.
+- Se verificó la emisión de la señal de terminal en una prueba simulada. El candidato tiene pendiente validar el canal y el intervalo de revisión en su equipo.

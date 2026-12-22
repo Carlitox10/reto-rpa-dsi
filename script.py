@@ -1,5 +1,6 @@
 """Resumen del turno RPA a partir de los tres anexos locales."""
 
+import argparse
 import csv
 import re
 import sys
@@ -8,6 +9,8 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, DecimalException
 from pathlib import Path
+
+from monitor import Monitor, vigilar
 
 NIVELES = ("DEBUG", "INFO", "WARN", "ERROR", "FATAL")
 COLOMBIA = timezone(timedelta(hours=-5))  # UTC-5, también en Windows sin tzdata
@@ -108,33 +111,37 @@ def leer_tablero(lineas):
     return por_bot
 
 
-def analizar_tablero(lineas):
-    demoras, fallos = [], []
+def indicadores_tablero(lineas):
+    """Calcula la variación una sola vez para el informe y el monitor."""
     for bot, dias in sorted(leer_tablero(lineas).items()):
         dias.sort(key=lambda dia: dia.fecha)
         programados = [dia for dia in dias if dia.esperadas > 0]
+        ultimo = dias[-1]
+        demora = None
+        suma = sum(dia.duracion for dia in programados[:3])
+        if ultimo.esperadas and len(programados) >= 4 and suma > 0:
+            aumento = (ultimo.duracion * 3 - suma) * 100 / suma
+            if aumento > UMBRAL_AUMENTO:
+                demora = (
+                    f"{bot} | {ultimo.fecha} | promedio inicial: {suma / 3:.2f} min | "
+                    f"último día: {ultimo.duracion} min | +{aumento:.2f}%"
+                )
+        yield bot, ultimo, programados, demora
+
+
+def analizar_tablero(lineas):
+    demoras, fallos = [], []
+    for bot, _, programados, demora in indicadores_tablero(lineas):
         for dia in programados:
             if dia.tasa < 100:
                 fallos.append(f"{bot} | {dia.fecha} | {dia.tasa}%")
-
-        ultimo = dias[-1]
-        if not ultimo.esperadas or len(programados) < 4:
-            continue
-        # Calcular el porcentaje sin redondear antes la media de los tres días.
-        suma = sum(dia.duracion for dia in programados[:3])
-        if suma == 0:
-            continue
-        aumento = (ultimo.duracion * 3 - suma) * 100 / suma
-        if aumento > UMBRAL_AUMENTO:
-            demoras.append(
-                f"{bot} | {ultimo.fecha} | promedio inicial: {suma / 3:.2f} min | "
-                f"último día: {ultimo.duracion} min | +{aumento:.2f}%"
-            )
+        if demora:
+            demoras.append(demora)
     return demoras, fallos
 
 
-def analizar_colas(lineas):
-    trabajo, errores = [], []
+def colas_en_alerta(lineas):
+    trabajo, errores = {}, {}
     en_tabla = False
     hay_colas = False
     for linea in lineas:
@@ -156,12 +163,20 @@ def analizar_colas(lineas):
         if cola.lower().endswith(".dlq"):
             total = listos + sin_confirmar
             if total > UMBRAL_DLQ:
-                errores.append(f"{cola} | {total} mensajes")
+                errores[cola] = total
         elif listos > 0 and consumidores == 0:
-            trabajo.append(f"{cola} | {listos} en espera | 0 consumidores")
+            trabajo[cola] = listos
     if not hay_colas:
         raise ValueError("Falta la tabla de colas o está vacía")
     return trabajo, errores
+
+
+def analizar_colas(lineas):
+    trabajo, errores = colas_en_alerta(lineas)
+    return (
+        [f"{cola} | {n} en espera | 0 consumidores" for cola, n in trabajo.items()],
+        [f"{cola} | {n} mensajes" for cola, n in errores.items()],
+    )
 
 
 def leer(ruta, analizar):
@@ -191,9 +206,88 @@ def generar_reporte(carpeta):
     ])
 
 
+def alertas_log(lineas):
+    """Agrupa el extracto por tipo. Nunca envía al monitor el texto del evento."""
+    eventos = Counter()
+    ultima_hora = {}
+    acciones = {
+        "FATAL": "Verificar si el robot se recuperó y escalar si sigue detenido.",
+        "ERROR": "Revisar el primer error y los reintentos.",
+        "WARN": "Revisar las advertencias del registro.",
+        "Privacidad": "Reportar a Seguridad sin adjuntar datos de pacientes.",
+    }
+    for linea in lineas:
+        evento = EVENTO.match(linea.strip())
+        if not evento:
+            continue
+        fecha, nivel, mensaje = evento.groups()
+        eventos[nivel] += 1
+        if nivel in acciones:
+            ultima_hora[nivel] = fecha
+        if PACIENTE.search(mensaje):
+            eventos["Privacidad"] += 1
+            ultima_hora["Privacidad"] = fecha
+    if not eventos:
+        raise ValueError("Sin eventos reconocibles")
+    return {
+        (tipo, ultima_hora[tipo]): (
+            f"{tipo} | registros: {eventos[tipo]} | último: {ultima_hora[tipo]} UTC. {accion}"
+        )
+        for tipo, accion in acciones.items() if tipo in ultima_hora
+    }
+
+
+def alertas_tablero(lineas):
+    avisos = {}
+    for bot, ultimo, programados, demora in indicadores_tablero(lineas):
+        if not ultimo.esperadas:
+            continue
+        if ultimo.tasa < 100:
+            racha = 0
+            for dia in reversed(programados):
+                if dia.tasa == 100:
+                    break
+                racha += 1
+            tipo = "Sin éxitos" if ultimo.tasa == 0 else "Fallo parcial"
+            avisos[tipo, bot, ultimo.fecha] = (
+                f"{tipo} | {bot} | {ultimo.fecha} | éxito {ultimo.tasa}% | "
+                f"días programados seguidos con fallos: {racha}. Revisar la última ejecución."
+            )
+        if demora:
+            avisos["Demora", bot, ultimo.fecha] = f"Demora | {demora}. Revisar tiempos de espera."
+    return avisos
+
+
+def alertas_colas(lineas):
+    trabajo, errores = colas_en_alerta(lineas)
+    avisos = {}
+    for cola, n in trabajo.items():
+        avisos["Sin consumidores", cola] = (
+            f"Sin consumidores | {cola} | {n} en espera. Verificar si el robot sigue activo."
+        )
+    for cola, n in errores.items():
+        avisos["DLQ", cola] = (
+            f"DLQ | {cola} | {n} mensajes. Revisar la causa antes de reprocesar."
+        )
+    return avisos
+
+
+def crear_monitor(carpeta):
+    fuentes = {"A.log": alertas_log, "B.csv": alertas_tablero, "C.txt": alertas_colas}
+    return Monitor(carpeta, fuentes, leer)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--vigilar", action="store_true",
+                        help="Avisar en la terminal al detectar incidentes en los archivos locales.")
+    args = parser.parse_args()
+    carpeta = Path("anexos")
+    if args.vigilar:
+        vigilar(crear_monitor(carpeta), COLOMBIA)
+        return 0
     try:
-        print(generar_reporte(Path("anexos")))
+        print(generar_reporte(carpeta))
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1
