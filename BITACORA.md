@@ -4,6 +4,8 @@
 
 Empecé con [ChatGPT](ia/sesiones/sesion-01-chatgpt.md) usando Astra 6.3 con esfuerzo alto. Antes de que [Codex](ia/sesiones/sesion-02-codex.md) trabajara en el proyecto, le dejé en [AGENTS.md](AGENTS.md) las reglas para proteger los datos de los pacientes. Le pedí que no abriera los anexos originales y que hiciera las pruebas con datos ficticios.
 
+Los [anexos](ia/sesiones/sesion-02-codex.md#anexos) que recibió la IA incluían datos sintéticos de pacientes sin anonimizar. El analizador ocultó esos datos al generar el informe.
+
 Para revisar el [diagnóstico](DIAGNOSTICO.md), pedí una tabla con los cinco robots. Dos cifras me llamaron la atención. Kardex marcaba 0 % el fin de semana porque no tenía trabajo programado. Autorizaciones marcaba 100 % y aun así tardaba el doble.
 
 Mi [prioridad](TRIAGE.md) era recuperar Radicación sin duplicar envíos. Codex calculó que quedaban 1.030 facturas pendientes. En la cola había 1.030 mensajes. ¿Cómo saber si eran las mismas facturas? Antes de reenviar una sola, revisaría los comprobantes de la EPS.
@@ -28,11 +30,7 @@ Para documentar el trabajo usé Codex con GPT-6. El historial no identifica el m
 
 ## Qué haría distinto
 
-Me concentré en que los anexos no llegaran a GitHub. Para entonces ya había compartido el reto con ChatGPT sin ocultar los datos ficticios de los pacientes. El [`.gitignore`](.gitignore) evitó que los archivos se publicaran, pero Codex los leyó y luego le pedí que ejecutara el programa con ellos.
-
-Hoy anonimizaría los datos antes de abrir el chat y usaría los originales solo en mi equipo, fuera del alcance del agente.
-
-También revisaría la identidad de Git antes del primer commit. Cuando vi que cuatro figuraban a nombre de otra persona, pedí corregirlos. Codex [reescribió esa parte del historial](ia/sesiones/sesion-02-codex.md#autoría-de-los-cambios), aunque el reto pedía conservarlo. Los archivos y mensajes quedaron iguales. Debimos ajustar la configuración solo para los commits siguientes.
+Revisaría la identidad de Git antes del primer commit. Cuando vi que cuatro figuraban a nombre de otra persona, pedí corregirlos. Codex [reescribió esa parte del historial](ia/sesiones/sesion-02-codex.md#autoría-de-los-cambios), aunque el reto pedía conservarlo. Los archivos y mensajes quedaron iguales. Debimos ajustar la configuración solo para los commits siguientes.
 
 ## Tres reglas
 
