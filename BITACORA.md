@@ -1,39 +1,35 @@
-# Bitácora de trabajo con IA
+# Bitácora de trabajo
 
-## 21 de diciembre de 2026
+## 21 de diciembre de 2026 · Diagnóstico y prioridades
 
-Empecé con [ChatGPT](ia/sesiones/sesion-01-chatgpt.md) usando Astra 6.3 con esfuerzo alto. Antes de que [Codex](ia/sesiones/sesion-02-codex.md) trabajara en el proyecto, le dejé en [AGENTS.md](AGENTS.md) las reglas para proteger los datos de los pacientes. Le pedí que no abriera los anexos originales y que hiciera las pruebas con datos ficticios.
+Empecé con [ChatGPT](ia/sesiones/sesion-01-chatgpt.md) para organizar el reto. Antes de trabajar con [Codex](ia/sesiones/sesion-02-codex.md), dejé por escrito las [reglas para proteger los datos de los pacientes](AGENTS.md).
 
-Los [anexos](ia/sesiones/sesion-02-codex.md#anexos) que recibió la IA incluían datos sintéticos de pacientes sin anonimizar. El analizador ocultó esos datos al generar el informe.
+Al revisar la [tabla de los cinco robots](DIAGNOSTICO.md), me preocupó más el 100 % de Autorizaciones que el 0 % de Kardex. Autorizaciones completaba todas las ejecuciones, pero pasó de 22 a 44 minutos por ejecución. Kardex solo trabaja de lunes a viernes.
 
-Para revisar el [diagnóstico](DIAGNOSTICO.md), pedí una tabla con los cinco robots. Dos cifras me llamaron la atención. Kardex marcaba 0 % el fin de semana porque no tenía trabajo programado. Autorizaciones marcaba 100 % y aun así tardaba el doble.
+Le di [prioridad a Radicación EPS](TRIAGE.md) porque estaba detenida y faltaban dos días para el cierre. Codex calculó que quedaban 1.030 facturas del lote. Había 1.030 mensajes en la cola, pero ¿eran las mismas facturas? Para evitar duplicados, propuse revisar los comprobantes de la EPS antes de reenviar cualquier cuenta.
 
-Mi [prioridad](TRIAGE.md) era recuperar Radicación sin duplicar envíos. Codex calculó que quedaban 1.030 facturas pendientes. En la cola había 1.030 mensajes. ¿Cómo saber si eran las mismas facturas? Antes de reenviar una sola, revisaría los comprobantes de la EPS.
+En la guardia de las 03:00, después de 40 minutos sin respuesta, seguiría investigando, insistiría por los canales de escalamiento y mantendría informado al cliente. Que nadie responda no me autoriza a reiniciar el servidor.
 
-También pedí un plan corto para la guardia. Si a las tres de la mañana nadie me contesta, sigo investigando, insisto por los canales de escalamiento y mantengo al cliente informado. Que nadie responda no me autoriza a reiniciar el servidor.
+## 22 de diciembre de 2026 · Comunicación y herramientas
 
-## 22 de diciembre de 2026
+Pedí separar la justificación interna del [mensaje a la coordinadora](CLIENTE.md). A las 11:00 aún no sabía cuándo volvería el servicio. Le propuse que su equipo revisara las cuentas urgentes sin radicarlas a mano y me comprometí a escribirle al mediodía.
 
-El primer [mensaje al cliente](CLIENTE.md) sonaba a una explicación para mí. Le pedí a Codex que le escribiera directamente a la coordinadora y dejara la justificación aparte. A las 11:00 aún no sabíamos cuándo volvería el servicio. Sí podía explicarle cómo adelantar la revisión de las cuentas urgentes y comprometerme a escribirle al mediodía.
+Le encargué a Codex el [analizador en Python](script.py). Al probarlo, detectó que una tabla de colas vacía daba a entender que todo estaba bien. Lo corrigió y ahora el programa indica qué archivo revisar.
 
-Le encargué a Codex el [analizador en Python](script.py). Al probarlo encontró que una fila incompleta del CSV detenía el programa y una tabla de colas vacía daba a entender que todo iba bien. Corrigió ambos casos para que el programa indicara qué archivo revisar.
+Propuse [recibir alertas](MEJORA.md) sin tocar los robots ni la infraestructura. Codex creó un monitor que revisa los archivos locales cada 30 segundos. En la prueba, una cola perdió su consumidor. El aviso apareció una vez y solo se repitió cuando la cola se recuperó y volvió a fallar.
 
-Propuse [recibir alertas](MEJORA.md) sin tocar los robots ni la infraestructura. Codex creó un monitor que revisa los archivos cada 30 segundos. En una prueba, una cola perdió su consumidor. El aviso apareció una vez y solo se repitió cuando la cola se recuperó y volvió a fallar.
+## Revisión de la entrega
 
-## Cómo revisamos la entrega
+Revisé el diagnóstico, las prioridades y los mensajes. Codex comprobó los cálculos y los horarios. En una copia recién clonada pasaron las [16 pruebas del analizador](tests/test_turno.py) y las [6 del monitor](tests/test_monitor.py) con datos ficticios.
 
-Yo revisé el diagnóstico, el orden de atención y los mensajes. Codex comprobó los cálculos, los horarios y la extensión de los textos. También propuso avisar de inmediato a Seguridad y corrigió un fallo que dejaba ver datos en el primer error si cambiaban los nombres de los campos.
+Los [anexos compartidos al inicio](ia/sesiones/sesion-02-codex.md#anexos) incluían datos sintéticos de pacientes sin anonimizar. El analizador los ocultó al generar el [informe](SALIDA.txt).
 
-Pasaron las [16 pruebas del analizador](tests/test_turno.py) y las [6 del monitor](tests/test_monitor.py) con datos ficticios. Me queda repetir los cálculos, revisar los tiempos de la guardia y probar los avisos en mi equipo. También compararé mi ejecución con [SALIDA.txt](SALIDA.txt), que se generó antes de la última corrección.
+Pedí corregir el nombre del autor y Codex [reescribió cuatro commits ya publicados](ia/sesiones/sesion-02-codex.md#autoría-de-los-cambios). Debimos conservarlos y ajustar la configuración de Git para los siguientes.
 
-Para documentar el trabajo usé Codex con GPT-6. El historial no identifica el modelo de cada respuesta anterior. Guardé lo que pude recuperar del chat inicial y [extractos de la revisión](ia/sesiones/sesion-02-codex.md#copia-de-la-revisión) sin adjuntos, enlaces privados ni datos personales.
-
-## Qué haría distinto
-
-Revisaría la identidad de Git antes del primer commit. Cuando vi que cuatro figuraban a nombre de otra persona, pedí corregirlos. Codex [reescribió esa parte del historial](ia/sesiones/sesion-02-codex.md#autoría-de-los-cambios), aunque el reto pedía conservarlo. Los archivos y mensajes quedaron iguales. Debimos ajustar la configuración solo para los commits siguientes.
+Me queda revisar los cálculos y los tiempos de la guardia, probar los avisos en mi equipo y comparar el resultado con `SALIDA.txt`, que se generó antes de la última corrección.
 
 ## Tres reglas
 
-1. Pídele al agente que revise registros sin datos sensibles, compare ejecuciones y te avise si detecta señales de falla. También puede solicitar ejecuciones y proponer mejoras.
-2. Mantén los datos de pacientes fuera de su alcance. Nunca dejes que haga cambios en producción por su cuenta.
-3. Antes de actuar, revisa el diagnóstico y las pruebas. Confirma que el cambio cumple los requisitos y los estándares de seguridad, que tienes autorización y que sabes cómo revertirlo.
+1. Le pediría al agente que revise registros sin datos sensibles, compare ejecuciones, anticipe posibles fallas y proponga mejoras.
+2. Mantendría los datos de pacientes fuera del alcance del agente y nunca le permitiría hacer cambios en producción por su cuenta.
+3. Antes de intervenir, revisaría el diagnóstico y las pruebas. Confirmaría que el cambio cumple los requisitos de seguridad, que tengo autorización y que sé cómo revertirlo.
