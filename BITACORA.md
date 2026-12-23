@@ -6,7 +6,9 @@ Empecé con [ChatGPT](ia/sesiones/sesion-01-chatgpt.md) para organizar el reto. 
 
 Al revisar la [tabla de los cinco robots](DIAGNOSTICO.md), me preocupó más el 100 % de Autorizaciones que el 0 % de Kardex. Autorizaciones completaba todas las ejecuciones, pero pasó de 22 a 44 minutos por ejecución. Kardex solo trabaja de lunes a viernes.
 
-Le di [prioridad a Radicación EPS](TRIAGE.md) porque estaba detenida y faltaban dos días para el cierre. Codex calculó que quedaban 1.030 facturas del lote. Había 1.030 mensajes en la cola, pero ¿eran las mismas facturas? Para evitar duplicados, propuse revisar los comprobantes de la EPS antes de reenviar cualquier cuenta.
+Decidí [recuperar primero Radicación EPS](TRIAGE.md). Faltaban dos días para el cierre de facturación y, si las cuentas quedaban por fuera, el cliente podía tardar un mes más en cobrar.
+
+Codex calculó que quedaban 1.030 facturas pendientes. Aunque en la cola también había 1.030 mensajes, faltaba confirmar que correspondieran a esas facturas. Para evitar duplicados, propuse revisar los comprobantes de la EPS antes de reenviar cualquier cuenta.
 
 En la guardia de las 03:00, después de 40 minutos sin respuesta, seguiría investigando, insistiría por los canales de escalamiento y mantendría informado al cliente. Que nadie responda no me autoriza a reiniciar el servidor.
 
@@ -16,7 +18,9 @@ Pedí separar la justificación interna del [mensaje a la coordinadora](CLIENTE.
 
 Le encargué a Codex el [analizador en Python](script.py). Al probarlo, detectó que una tabla de colas vacía daba a entender que todo estaba bien. Lo corrigió y ahora el programa indica qué archivo revisar.
 
-Propuse [recibir alertas](MEJORA.md) sin tocar los robots ni la infraestructura. Codex creó un monitor que revisa los archivos locales cada 30 segundos. En la prueba, una cola perdió su consumidor. El aviso apareció una vez y solo se repitió cuando la cola se recuperó y volvió a fallar.
+Propuse un [sistema de alertas](MEJORA.md) que pudiera usar durante mi turno sin pedir permisos adicionales ni modificar los robots o la infraestructura. Le encargué a Codex desarrollar el [monitor](monitor.py) y crear las [pruebas automatizadas](tests/test_monitor.py).
+
+El monitor revisa los archivos locales cada 30 segundos. En una prueba, una cola perdió su consumidor. El aviso apareció una sola vez y se repitió cuando la cola se recuperó y volvió a fallar.
 
 ## Revisión de la entrega
 
