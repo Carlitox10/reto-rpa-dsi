@@ -2,8 +2,6 @@
 
 ## 21 de diciembre de 2026
 
-Cuando leí el reto, lo primero que me llamó la atención fue el plazo. El cliente llevaba tres días sin ver nuevas radicaciones y faltaban dos para el cierre. ¿Qué podía resolver durante mi turno?
-
 Empecé con [ChatGPT](ia/sesiones/sesion-01-chatgpt.md) usando Astra 6.3 con esfuerzo alto. Antes de que [Codex](ia/sesiones/sesion-02-codex.md) trabajara en el proyecto, le dejé en [AGENTS.md](AGENTS.md) las reglas para proteger los datos de los pacientes. Le pedí que no abriera los anexos originales y que hiciera las pruebas con datos ficticios.
 
 Para revisar el [diagnóstico](DIAGNOSTICO.md), pedí una tabla con los cinco robots. Dos cifras me llamaron la atención. Kardex marcaba 0 % el fin de semana porque no tenía trabajo programado. Autorizaciones marcaba 100 % y aun así tardaba el doble.
