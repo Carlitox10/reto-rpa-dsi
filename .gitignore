@@ -24,7 +24,6 @@ ia/sesiones_sin_revisar/
 
 # Solo las copias Markdown revisadas de las sesiones llegan a Git.
 /ia/sesiones/*
-!/ia/sesiones/.gitkeep
 !/ia/sesiones/sesion-*.md
 
 # Entornos, cachés y salidas de pruebas de Python.

@@ -20,7 +20,7 @@ Propuse [recibir alertas](MEJORA.md) sin tocar los robots ni la infraestructura.
 
 ## Revisión de la entrega
 
-Revisé el diagnóstico, las prioridades y los mensajes. Codex comprobó los cálculos y los horarios. En una copia recién clonada pasaron las [16 pruebas del analizador](tests/test_turno.py) y las [6 del monitor](tests/test_monitor.py) con datos ficticios.
+Revisé el diagnóstico, las prioridades y los mensajes. Codex comprobó los cálculos y los horarios, simplificó la [guía de ejecución](INSTRUCCIONES.txt) y revisó los enlaces. En una copia limpia pasaron las [16 pruebas del analizador](tests/test_turno.py) y las [6 del monitor](tests/test_monitor.py) con datos ficticios.
 
 Los [anexos compartidos al inicio](ia/sesiones/sesion-02-codex.md#anexos) incluían datos sintéticos de pacientes sin anonimizar. El analizador los ocultó al generar el [informe](SALIDA.txt).
 

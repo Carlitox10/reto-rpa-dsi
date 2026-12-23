@@ -1,87 +1,43 @@
-GUÍA LOCAL DEL ANALIZADOR RPA
-=============================
+Ejecución local del analizador RPA
+==================================
 
-1. PROBAR EL PROYECTO SIN ANEXOS
+Usa Python 3.7 o posterior. Ejecuta los comandos desde la carpeta de script.py.
+En Windows sustituye python3 por py -3. No necesitas instalar dependencias.
 
-Necesitas Python 3.7 o posterior. No hay dependencias que instalar.
-Si ya descargaste el proyecto, abre una terminal en la carpeta que contiene
-script.py y monitor.py. Si prefieres clonarlo desde GitHub, ejecuta lo siguiente.
-
-    git clone https://github.com/Carlitox10/reto-rpa-dsi.git
-    cd reto-rpa-dsi
-
-En Windows, usa PowerShell.
-
-    py -3 -X utf8 -m unittest discover -s tests -v
-
-En Linux o macOS, usa la terminal.
+1. Probar sin anexos
 
     python3 -X utf8 -m unittest discover -s tests -v
 
-Las pruebas crean sus propios datos ficticios en carpetas temporales. Incluyen
-el informe completo, la protección de datos y los avisos del monitor.
-Comprueba que se ejecutaron pruebas y que el resultado final sea OK.
+Las 22 pruebas usan datos ficticios. El resultado esperado es OK.
 
-2. PREPARAR LAS ENTRADAS EN UN EQUIPO PRIVADO
+2. Generar el informe con los archivos del reto
 
-Usa una copia local a la que el agente no tenga acceso. Mantén el correo y los
-anexos originales fuera de las sesiones de IA. Para pedir ayuda con una entrada,
-crea primero un ejemplo ficticio o una copia anonimizada.
+En un equipo privado, crea la carpeta anexos junto a script.py. Guarda las
+entradas en UTF-8 sin el correo, el enunciado ni las marcas de Markdown.
 
-Crea la carpeta anexos junto a script.py y guarda en ella estos tres archivos
-de texto en UTF-8. No incluyas el enunciado, el correo ni las marcas de Markdown.
+    anexos/A.log    Eventos en UTC y notas sobre líneas omitidas.
+    anexos/B.csv    Historial de ejecuciones con el encabezado original.
+    anexos/C.txt    Primera tabla de colas con su encabezado. Si incluyes
+                    más secciones, conserva los separadores que empiezan por ==.
 
-    anexos/A.log    Registro de eventos UTC, con sus notas de líneas omitidas.
-    anexos/B.csv    Historial de los robots, con el encabezado original del CSV.
-    anexos/C.txt    Estado de las colas, con el encabezado de la primera tabla.
-
-Para C basta la tabla de la primera sección. Si conservas las demás secciones,
-mantén los separadores que empiezan por ==. El programa deja de leer las filas
-de la tabla al encontrar el siguiente separador.
-
-Git ignora anexos/ y privado/. Esto evita añadirlos por accidente, pero no
-restringe quién puede leerlos en el equipo. Si usas Git, compruébalo con
-
-    git check-ignore -v anexos/A.log anexos/B.csv anexos/C.txt privado/revision.txt
-    git ls-files -- anexos/ privado/
-
-El primer comando debe mostrar cuatro coincidencias y el segundo ninguna.
-
-3. GENERAR Y COMPARAR EL INFORME
-
-Ejecuta el programa desde la raíz del proyecto. En Windows, sustituye python3
-por py -3 en los comandos de Python.
+Mantén los originales fuera del alcance de los agentes. Git ignora anexos/
+y privado/, pero eso no impide que otros programas lean los archivos.
 
     python3 -X utf8 script.py
 
-Si falta una entrada o el formato impide procesarla, el programa indica qué
-archivo revisar. Corrígelo y ejecuta el comando de nuevo.
+Si falta un archivo o su formato es inválido, el programa indica cuál revisar.
+Compara los cinco apartados con SALIDA.txt y comprueba que los datos de
+pacientes estén ocultos. Los avisos pueden omitir campos con etiquetas nuevas.
 
-Para guardar una copia sin sobrescribir SALIDA.txt, crea la carpeta privado
-si aún no existe. En PowerShell, usa cmd para conservar la codificación UTF-8.
+Para guardar otra salida sin modificar SALIDA.txt, crea primero la carpeta
+privado y usa el comando correspondiente a tu sistema.
 
-    cmd.exe /d /c "py -3 -X utf8 script.py > privado\revision.txt"
-    $LASTEXITCODE
+    Linux o macOS    python3 -X utf8 script.py > privado/revision.txt
+    PowerShell       cmd.exe /d /c "py -3 -X utf8 script.py > privado\revision.txt"
 
-En Linux o macOS, ejecuta
-
-    python3 -X utf8 script.py > privado/revision.txt
-    echo $?
-
-Si el código de salida es 0, abre privado/revision.txt en tu equipo. Comprueba
-los cinco apartados y revisa que no se vean datos personales. Con las entradas
-del reto puedes comparar el resultado con SALIDA.txt. Si difieren, revisa la
-versión de los datos, los encabezados y los saltos de línea antes de compartirlo.
-
-El informe cuenta solo los eventos visibles. El primer error conserva la hora
-en UTC y en Colombia. Si su formato no es seguro, se oculta el texto libre.
-Los avisos de privacidad reconocen campos conocidos y pueden omitir etiquetas
-nuevas. Revisa la salida incluso si no aparece ninguna alerta de privacidad.
-
-4. RECIBIR AVISOS DURANTE EL TURNO
+3. Vigilar los archivos
 
     python3 -X utf8 script.py --vigilar
 
-Deja la terminal abierta y usa Ctrl+C para salir. Cada 30 segundos se revisan
-los archivos locales. Los cambios solo se detectan cuando se actualizan esos
-archivos. El monitor no se conecta a los robots ni cambia la infraestructura.
+El monitor revisa los archivos cada 30 segundos. Solo detecta novedades si
+las entradas se actualizan. Pulsa Ctrl+C para salir.

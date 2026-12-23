@@ -10,8 +10,8 @@ Cada 30 segundos el [monitor](monitor.py) revisa los archivos locales. Si hay no
 - En el tablero detecta fallos consecutivos en días programados y aumentos de duración superiores al 50 %.
 - En las colas avisa si hay trabajo sin consumidores o más de 100 mensajes en una cola de errores.
 
-## Cómo lo comprobé
-En una [prueba con datos ficticios](tests/test_monitor.py), una cola perdió su consumidor. El monitor avisó una vez, aunque siguieron llegando mensajes. Cuando la cola se recuperó y volvió a fallar, avisó de nuevo.
+## Prueba con datos ficticios
+La [prueba del monitor](tests/test_monitor.py) simuló una cola sin consumidores. El monitor avisó una vez, aunque siguieron llegando mensajes. Cuando la cola se recuperó y volvió a fallar, avisó de nuevo.
 
 ## Límites
 El monitor depende de que los archivos se actualicen. Si uno falla, avisa y sigue leyendo los demás. Al reiniciarlo vuelve a evaluar todas las alertas.
