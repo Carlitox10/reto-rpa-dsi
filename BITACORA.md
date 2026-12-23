@@ -4,7 +4,7 @@
 
 Empecé con [ChatGPT](ia/sesiones/sesion-01-chatgpt.md) usando Astra 6.3 con esfuerzo alto. Antes de que [Codex](ia/sesiones/sesion-02-codex.md) trabajara en el proyecto, le dejé en [AGENTS.md](AGENTS.md) las reglas para proteger los datos de los pacientes. Le pedí que no abriera los anexos originales y que hiciera las pruebas con datos ficticios.
 
-Los [anexos](ia/sesiones/sesion-02-codex.md#anexos) que recibió la IA incluían datos sintéticos de pacientes anonimizados. El analizador ocultó esos datos al generar el informe.
+Los [anexos](ia/sesiones/sesion-02-codex.md#anexos) que recibió la IA incluían datos sintéticos de pacientes sin anonimizar. El analizador ocultó esos datos al generar el informe.
 
 Para revisar el [diagnóstico](DIAGNOSTICO.md), pedí una tabla con los cinco robots. Dos cifras me llamaron la atención. Kardex marcaba 0 % el fin de semana porque no tenía trabajo programado. Autorizaciones marcaba 100 % y aun así tardaba el doble.
 
